@@ -4,7 +4,7 @@
 
 Headlampify any light block! A new slot by your helmet turns torches, lanterns, glowstone and more into a dynamic headlamp.
 
-A Fabric mod for Minecraft 26.3.
+A Fabric mod for Minecraft 26.4.
 
 ## Features
 

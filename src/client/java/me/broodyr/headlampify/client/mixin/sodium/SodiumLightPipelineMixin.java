@@ -40,7 +40,7 @@ public abstract class SodiumLightPipelineMixin {
 		}
 
 		for (int i = 0; i < 4; i++) {
-			int light = HeadlampLights.bakedLightAt(ox + quad.getX(i), oy + quad.getY(i), oz + quad.getZ(i));
+			int light = HeadlampLights.bakedLightAt(ox + quad.sodium$getX(i), oy + quad.sodium$getY(i), oz + quad.sodium$getZ(i));
 			if (light > 0) {
 				out.lm[i] = HeadlampLights.withLight(out.lm[i], light);
 			}

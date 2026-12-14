@@ -22,7 +22,7 @@ public class HeadlampSlot extends Slot {
 	private final Player player;
 
 	public HeadlampSlot(Player player) {
-		super(new HeadlampContainer(player), 0, X, Y);
+		super(new HeadlampContainer(player), 0, X, Y, Section.EQUIPMENT);
 		this.player = player;
 	}
 

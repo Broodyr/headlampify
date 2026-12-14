@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,9 +27,9 @@ public abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<Inve
 	}
 
 	@Inject(method = "extractBackground", at = @At("TAIL"))
-	private void headlampify$drawSlot(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void headlampify$drawSlot(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (this.menu.getSlot(HeadlampSlot.MENU_INDEX).isActive()) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, this.leftPos + HeadlampSlot.X - 1, this.topPos + HeadlampSlot.Y - 1, 18, 18);
+			graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, this.leftPos + HeadlampSlot.X - 1, this.topPos + HeadlampSlot.Y - 1, 18, 18);
 		}
 	}
 }

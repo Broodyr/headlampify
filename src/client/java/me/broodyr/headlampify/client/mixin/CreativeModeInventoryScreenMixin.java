@@ -4,7 +4,7 @@ import me.broodyr.headlampify.HeadlampSlot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -37,20 +37,20 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
 	@Shadow
 	public abstract boolean isInventoryOpen();
 
-	@ModifyArg(method = "selectTab", at = @At(value = "INVOKE", target = SLOT_WRAPPER_INIT), index = 2)
+	@ModifyArg(method = "showTab", at = @At(value = "INVOKE", target = SLOT_WRAPPER_INIT), index = 2)
 	private int headlampify$slotX(Slot target, int index, int x, int y) {
 		return index == HeadlampSlot.MENU_INDEX ? CREATIVE_X : x;
 	}
 
-	@ModifyArg(method = "selectTab", at = @At(value = "INVOKE", target = SLOT_WRAPPER_INIT), index = 3)
+	@ModifyArg(method = "showTab", at = @At(value = "INVOKE", target = SLOT_WRAPPER_INIT), index = 3)
 	private int headlampify$slotY(Slot target, int index, int x, int y) {
 		return index == HeadlampSlot.MENU_INDEX ? CREATIVE_Y : y;
 	}
 
 	@Inject(method = "extractBackground", at = @At("TAIL"))
-	private void headlampify$drawSlot(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void headlampify$drawSlot(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (this.isInventoryOpen() && this.minecraft.player.inventoryMenu.getSlot(HeadlampSlot.MENU_INDEX).isActive()) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, this.leftPos + CREATIVE_X - 1, this.topPos + CREATIVE_Y - 1, 18, 18);
+			graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, this.leftPos + CREATIVE_X - 1, this.topPos + CREATIVE_Y - 1, 18, 18);
 		}
 	}
 }
